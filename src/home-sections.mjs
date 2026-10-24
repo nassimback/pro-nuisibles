@@ -8,10 +8,10 @@ export function homeHero() {
   return `<section class="hero"><div class="hero-box">${photo('hero', 'Professionnel en tenue de protection réalisant un traitement dans un salon', 'hero-photo', true, '100vw')}<div class="hero-shade"></div>
     <div class="container hero-inner"><div class="hero-copy">
       ${pill('Frelons · Guêpes · Punaises de lit · Cafards', 'pill-glass')}
-      ${heading('h1', 'Entreprise de désinsectisation<br>dans les Bouches-du-Rhône (13)')}
-      <p ${up()}>De Marseille à Arles, d’Aix-en-Provence à Martigues : nous identifions le nuisible, expliquons les solutions possibles et préparons une intervention adaptée à vos lieux et à leurs occupants.</p>
+      ${heading('h1', 'Désinsectisation et dératisation<br>dans toute la région PACA')}
+      <p ${up()}>De Marseille à Nice et Avignon, nous identifions le nuisible, expliquons les solutions possibles et préparons une intervention adaptée à vos lieux et à leurs occupants.</p>
       <div class="hero-actions" ${up(100)}>${btn('Demander un devis', '/contact-devis/', { variant: 'btn-white-fill' })}${action('phone', 'Appeler un expert', 'play')}</div>
-      <div class="hero-proof" ${up(200)}><span class="proof-dots">${services.map(s => `<span>${photo(s.image, '', '', false, '50px')}</span>`).join('')}<span class="proof-plus">${icon('plus')}</span></span><p>Intervention dans tout le département<br>des Bouches-du-Rhône (13).</p></div>
+      <div class="hero-proof" ${up(200)}><span class="proof-dots">${services.map(s => `<span class="proof-icon">${icon(s.icon)}</span>`).join('')}<span class="proof-plus">${icon('plus')}</span></span><p>Toute la région PACA<br>Priorité aux secteurs 13, 06 et 84.</p></div>
     </div>${badge('hero-badge')}</div>
   </div></section>`;
 }
@@ -29,12 +29,12 @@ export function homeAbout() {
     <div class="about-media">
       <div class="about-main img-reveal">${photo('team-consultation', 'Échange entre un technicien et une cliente avant intervention', '', false, '(max-width: 767px) 80vw, 470px')}</div>
       <div class="about-second">${photo('treatment-room', 'Technicien préparant une intervention dans un salon lumineux', '', false, '(max-width: 767px) 60vw, 345px')}</div>
-      <div class="about-card" ${up(200)}><span class="mini-pill">Notre méthode</span><strong>4</strong><span class="about-card-icons">${icon('magnifying-glass')}${icon('file-text')}${icon('shield-check')}${icon('calendar-check')}</span><span>étapes claires</span><a href="#">Nous contacter</a></div>
+      <div class="about-card" ${up(200)}><span class="mini-pill">Notre méthode</span><strong>4</strong><span class="about-card-icons">${icon('magnifying-glass')}${icon('file-text')}${icon('shield-check')}${icon('calendar-check')}</span><span>étapes claires</span><a href="/contact-devis/">Nous contacter</a></div>
     </div>
     <div class="about-copy">
       ${pill('L’approche PRO NUISIBLES')}
       ${heading('h2', 'Des nuisibles en moins,<br>de la sérénité en plus')}
-      <p ${up()}>Quand les nuisibles s’invitent chez vous, vous avez besoin de comprendre ce qui se passe et de savoir quoi faire. Nous identifions le problème, expliquons les solutions possibles et préparons une intervention adaptée, partout dans les Bouches-du-Rhône.</p>
+      <p ${up()}>Quand les nuisibles s’invitent chez vous, vous avez besoin de comprendre ce qui se passe et de savoir quoi faire. Nous identifions le problème, expliquons les solutions possibles et préparons une intervention adaptée, partout en région PACA.</p>
       <div class="icon-pair">${[['magnifying-glass', 'Un diagnostic attentif', 'Identifier le nuisible et ses refuges avant de choisir une méthode.'], ['shield-check', 'Des consignes claires', 'Des précautions expliquées pour les occupants et les animaux.']].map(([ic, h, t], i) => `<div class="icon-box" ${up(i * 100)}><span class="icon-circle">${icon(ic)}</span><div><h3>${h}</h3><p>${t}</p></div></div>`).join('')}</div>
       <blockquote class="quote-card" ${up()}>${icon('quotes', 'quote-mark', 'fill')}<p>Nous identifions le nuisible avant de traiter, nous expliquons les précautions avant d’intervenir et nous préparons la suite avec vous, pour que le problème ne revienne pas.</p></blockquote>
       <div ${up(100)}>${btn('Découvrir nos services', '/services-et-zones-intervention/')}</div>
@@ -44,7 +44,7 @@ export function homeAbout() {
 
 export function homeServices() {
   return `<section class="block" aria-labelledby="home-services-title"><div class="box box-white has-corners">${bugArt('corner corner-tr')}${bugArt('corner corner-bl')}<div class="container">
-    <div class="center-head">${pill('Désinsectisation dans le 13', 'pill-grey')}${heading('h2', 'Une solution ciblée<br>pour chaque nuisible', '', 'home-services-title')}</div>
+    <div class="center-head">${pill('Lutte contre les nuisibles en PACA', 'pill-grey')}${heading('h2', 'Une solution ciblée<br>pour chaque nuisible', '', 'home-services-title')}</div>
     ${serviceCards()}
     ${helpLine('Vous ne savez pas quel nuisible vous avez observé ?', 'Parlons de votre situation', '/contact-devis/')}
   </div></div></section>`;
@@ -55,12 +55,12 @@ export function homeZones() {
   return `<section class="block zones" id="zones" aria-labelledby="home-zones-title"><div class="container two-col">
     <div class="zones-copy">
       ${pill('Zone d’intervention')}
-      ${heading('h2', 'Désinsectisation dans les<br>Bouches-du-Rhône (13)', '', 'home-zones-title')}
-      <p ${up()}>Que vous soyez à Marseille, à Aix-en-Provence ou dans une commune voisine, décrivez votre situation : nous confirmons avec vous le déplacement et les modalités de l’intervention.</p>
-      <ul class="city-chips" aria-label="Principales villes desservies" ${up(100)}>${cities.map(c => `<li>${icon('map-pin')}<span>${esc(c)}</span></li>`).join('')}<li class="more">et les communes environnantes</li></ul>
+      ${heading('h2', 'Des interventions dans<br>toute la région PACA', '', 'home-zones-title')}
+      <p ${up()}>Bouches-du-Rhône (13), Alpes-Maritimes (06) et Vaucluse (84) sont nos secteurs prioritaires. Nous intervenons aussi dans le Var (83), les Alpes-de-Haute-Provence (04) et les Hautes-Alpes (05). Décrivez votre situation : nous confirmons avec vous le déplacement et les disponibilités.</p>
+      <ul class="city-chips" aria-label="Principales villes desservies" ${up(100)}>${cities.map(c => `<li>${icon('map-pin')}<span>${esc(c)}</span></li>`).join('')}<li class="more">et les autres communes de PACA</li></ul>
       <div class="zones-actions" ${up(200)}>${btn('Services et zones d’intervention', '/services-et-zones-intervention/')}${btn('Demander un devis', '/contact-devis/', { variant: 'btn-dark' })}</div>
     </div>
-    <div class="zones-card box-dark" ${up(100)}><span class="zones-no" aria-hidden="true">${serviceArea.code}</span><div class="zones-top"><span class="icon-circle xl">${icon('map-pin')}</span><h3>${serviceArea.department}</h3><p>Maisons, appartements, commerces et copropriétés du département : une prise en charge adaptée à chaque lieu.</p></div><div class="zones-bottom"><p class="zones-label">Nuisibles traités dans le 13</p><ul class="zones-services">${services.map(s => `<li><a href="#">${icon(s.icon)}<span>${s.name}</span>${icon('arrow-right', 'go')}</a></li>`).join('')}</ul><p class="zones-note">Disponibilités et déplacement confirmés lors de votre demande.</p></div></div>
+    <div class="zones-card box-dark" ${up(100)}><span class="zones-no" aria-hidden="true">PACA</span><div class="zones-top"><span class="icon-circle xl">${icon('map-pin')}</span><h3>13 · 06 · 84</h3><p>Bouches-du-Rhône, Alpes-Maritimes et Vaucluse : nos secteurs à mettre en avant, avec une couverture sur les six départements de la région.</p></div><div class="zones-bottom"><p class="zones-label">Nuisibles traités en PACA</p><ul class="zones-services">${services.map(s => `<li><a href="/${s.slug}/">${icon(s.icon)}<span>${s.name}</span>${icon('arrow-right', 'go')}</a></li>`).join('')}</ul><p class="zones-note">Disponibilités et déplacement confirmés lors de votre demande.</p></div></div>
   </div></section>`;
 }
 
@@ -98,7 +98,7 @@ export function homeOffers() {
     { s: services[2], ic: 'bug-beetle', list: ['Surface et zones actives', 'Accès aux refuges', 'Coordination en immeuble'] },
   ];
   return `<section class="block offers"><div class="container">
-    <div class="split-head"><div>${pill('Devis sur mesure')}${heading('h2', 'Un devis clair, adapté<br>à votre situation dans le 13')}</div><div><p ${up()}>Il n’existe pas de tarif unique : l’espèce, l’étendue du problème, les accès et le protocole font varier le coût. Votre devis précise la prestation, les passages prévus et les éventuels frais.</p><div ${up(100)}>${btn('Demander un devis', '/contact-devis/')}</div></div></div>
+    <div class="split-head"><div>${pill('Devis sur mesure')}${heading('h2', 'Un devis clair, adapté<br>à votre situation en PACA')}</div><div><p ${up()}>Il n’existe pas de tarif unique : l’espèce, l’étendue du problème, les accès et le protocole font varier le coût. Votre devis précise la prestation, les passages prévus et les éventuels frais.</p><div ${up(100)}>${btn('Demander un devis', '/contact-devis/')}</div></div></div>
     <div class="offer-grid">${plans.map(({ s, ic, list, featured }, i) => `<article class="offer-card${featured ? ' is-featured' : ''}" ${up(i * 100)}>
       <div class="offer-head"><span class="icon-circle${featured ? ' dark' : ''}">${icon(ic)}</span><div><h3>${s.name}</h3><span>${s.tag.charAt(0) + s.tag.slice(1).toLowerCase()}</span></div></div>
       <p>${s.summary}</p>

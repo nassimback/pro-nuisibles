@@ -87,10 +87,10 @@ export function helpLine(text, linkLabel, href) {
 
 export function processSection(title = 'De l’inspection à la prévention,<br>une démarche claire.') {
   const steps = [
-    ['Vous décrivez la situation', 'Le nuisible observé, les pièces concernées, votre commune : quelques détails suffisent pour préparer le premier échange.', 'team-consultation'],
-    ['Inspection & diagnostic', 'L’identification du nuisible et l’évaluation des lieux orientent la méthode, le périmètre et les précautions.', 'bed-inspection'],
-    ['Traitement adapté', 'Une intervention ciblée, expliquée dans un devis précis, avec des consignes claires pour les occupants.', 'treatment-room'],
-    ['Prévention & suivi', 'Des conseils de prévention et des modalités de suivi pour surveiller l’évolution de la situation.', 'exterior-inspection'],
+    ['Vous décrivez la situation', 'Le nuisible observé, les pièces concernées, votre commune : quelques détails suffisent pour préparer le premier échange.', 'process-intake'],
+    ['Inspection & diagnostic', 'L’identification du nuisible et l’évaluation des lieux orientent la méthode, le périmètre et les précautions.', 'process-diagnosis'],
+    ['Traitement adapté', 'Une intervention ciblée, expliquée dans un devis précis, avec des consignes claires pour les occupants.', 'process-treatment'],
+    ['Prévention & suivi', 'Des conseils de prévention et des modalités de suivi pour surveiller l’évolution de la situation.', 'process-prevention'],
   ];
   return `<section class="block"><div class="box box-white has-corners">${bugArt('corner corner-tr')}${bugArt('corner corner-bl')}<div class="container">
     <div class="center-head">${pill('Notre démarche', 'pill-grey')}${heading('h2', title)}</div>
@@ -144,14 +144,14 @@ const frenchSpacing = html => html.replace(/>([^<]+)</g, (_, text) => `>${text.r
 // Structured data. The homepage carries a LocalBusiness built only from verified facts (name, area served, services);
 // address, phone and email are added automatically once they are filled in site.config.mjs. Nothing is invented.
 function homeStructuredData(route) {
-  const area = { '@type': 'AdministrativeArea', name: serviceArea.department };
+  const area = { '@type': 'AdministrativeArea', name: serviceArea.region };
   const published = !business.homepageOnly;
   const localBusiness = {
     '@context': 'https://schema.org', '@type': 'LocalBusiness', '@id': `${absoluteUrl('/')}#entreprise`,
     name: business.name, url: absoluteUrl('/'), description: route.description, inLanguage: 'fr-FR',
     areaServed: [area, ...serviceArea.featuredCities.map(name => ({ '@type': 'City', name, containedInPlace: area }))],
     knowsAbout: ['Désinsectisation', ...services.map(s => s.name)],
-    hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Désinsectisation dans les Bouches-du-Rhône', itemListElement: services.map(s => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name, serviceType: 'Désinsectisation', areaServed: area, ...(published ? { url: absoluteUrl(`/${s.slug}/`) } : {}) } })) },
+    hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Désinsectisation et dératisation en région PACA', itemListElement: services.map(s => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name, serviceType: s.slug === 'rats-et-souris' ? 'Dératisation' : 'Désinsectisation', areaServed: area, ...(published ? { url: absoluteUrl(`/${s.slug}/`) } : {}) } })) },
     ...(business.phone ? { telephone: business.phone } : {}),
     ...(business.email ? { email: business.email } : {}),
     ...(business.postalAddress ? { address: { '@type': 'PostalAddress', addressCountry: 'FR', ...business.postalAddress } } : {}),

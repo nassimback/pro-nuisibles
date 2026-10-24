@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import sharp from 'sharp';
-import { business, absoluteUrl } from '../site.config.mjs';
+import { business, serviceArea, absoluteUrl } from '../site.config.mjs';
 import { routes, services } from '../src/content.mjs';
 import { shell } from '../src/components.mjs';
 import { home, servicePage, areasPage, contactPage } from '../src/pages.mjs';
@@ -16,7 +16,7 @@ await fs.copyFile(path.join(root,'node_modules/lenis/dist/lenis.min.js'),path.jo
 await fs.copyFile(path.join(root,'node_modules/@phosphor-icons/core/assets/bold/asterisk-bold.svg'),path.join(dist,'assets','asterisk.svg'));
 if (business.indexable && business.expertImageIsPreview) throw new Error('Remplacez ou licenciez le visuel détouré de démonstration avant publication, puis désactivez expertImageIsPreview.');
 for(const weight of [400,500,600,700]) await fs.copyFile(path.join(root,`node_modules/@fontsource/inter-tight/files/inter-tight-latin-${weight}-normal.woff2`),path.join(dist,`assets/inter-tight-latin-${weight}-normal.woff2`));
-for(const image of ['hero','technician','treatment','wasp','bedbug','cockroach','rat','bed-inspection','wasp-inspection','inspection-kitchen','team-consultation','treatment-room','exterior-inspection']){
+for(const image of ['hero','technician','treatment','wasp','bedbug','cockroach','rat','bed-inspection','wasp-inspection','inspection-kitchen','team-consultation','treatment-room','exterior-inspection','process-intake','process-diagnosis','process-treatment','process-prevention','signs-rodents','signs-wasps','signs-bedbugs','signs-cockroaches','hero-rodents','hero-wasps','hero-bedbugs','hero-cockroaches','hero-coverage','hero-contact','contact-phone','contact-whatsapp','contact-region','contact-advisor']){
   const input=path.join(root,'assets',`${image}.jpg`);
   for(const width of [640,1280,1800]){
     const output=path.join(dist,'assets',`${image}-${width}.webp`);
@@ -34,7 +34,7 @@ for(const route of publishRoutes){
   else body=servicePage(services.find(s=>route.path===`/${s.slug}/`));
   const folder=path.join(dist,route.path);await fs.mkdir(folder,{recursive:true});await fs.writeFile(path.join(folder,'index.html'),shell(route,body));
 }
-await fs.writeFile(path.join(dist,'site-data.json'),JSON.stringify({phone:business.phone,whatsapp:business.whatsapp,email:business.email,address:business.address,legalName:business.legalName,siret:business.siret,cities:business.cities}));
+await fs.writeFile(path.join(dist,'site-data.json'),JSON.stringify({phone:business.phone,whatsapp:business.whatsapp,email:business.email,address:business.address,legalName:business.legalName,siret:business.siret,cities:[...serviceArea.communes,...serviceArea.departments.filter(d=>d.code!=='13').flatMap(d=>d.featured)].map(name=>({name}))}));
 await fs.writeFile(path.join(dist,'robots.txt'),`User-agent: *\n${business.indexable?'Allow: /':'Disallow: /'}\nSitemap: ${absoluteUrl('/sitemap.xml')}\n`);
 await fs.writeFile(path.join(dist,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${publishRoutes.map(r=>`<url><loc>${absoluteUrl(r.path)}</loc></url>`).join('')}</urlset>`);
 await fs.writeFile(path.join(dist,'favicon.svg'),'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#103f30"/><text x="32" y="42" text-anchor="middle" font-family="Arial,sans-serif" font-size="28" font-weight="bold" fill="#c7f268">PN</text></svg>');

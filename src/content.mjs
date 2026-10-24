@@ -1,7 +1,7 @@
 export const services = [
   {
     slug: 'rats-et-souris', name: 'Rats et souris', short: 'Rats & souris', icon: 'mouse', image: 'rat',
-    title: 'Dératisation rats et souris dans les Bouches-du-Rhône | PRO NUISIBLES',
+    title: 'Dératisation rats et souris en PACA | PRO NUISIBLES',
     description: 'Bruits, traces ou dégâts liés aux rats et souris ? Faites évaluer la situation pour un plan de dératisation adapté et un devis clair.',
     heading: 'Rats et souris.\nRetrouvez des lieux sereins.',
     intro: 'La lutte contre les rongeurs commence par l’identification des accès, des zones de passage et des sources de nourriture.',
@@ -89,20 +89,20 @@ export const services = [
 
 export const generalFaq = [
   ['Comment se déroule une demande de devis ?', 'Décrivez le nuisible observé, votre commune et les espaces concernés. Des photos peuvent faciliter le premier échange. Les informations sont ensuite à confirmer pour établir un périmètre et un devis adaptés.'],
-  ['Intervenez-vous dans ma commune ?', 'Le secteur exact de PRO NUISIBLES reste à renseigner sur cette version du site. Indiquez votre ville dans la demande : la couverture et le déplacement devront être confirmés avant tout rendez-vous.'],
+  ['Intervenez-vous dans ma commune ?', 'PRO NUISIBLES intervient dans toute la région PACA, notamment dans les Bouches-du-Rhône (13), les Alpes-Maritimes (06) et le Vaucluse (84). Indiquez votre ville dans la demande : le déplacement et les disponibilités seront confirmés avant tout rendez-vous.'],
   ['Quel est le prix d’une désinsectisation ?', 'Il n’existe pas de tarif unique : l’espèce, l’étendue du problème, les accès et le protocole font varier le coût. Un devis doit préciser la prestation, les passages prévus et les éventuels frais.'],
   ['Les enfants et les animaux peuvent-ils rester sur place ?', 'Les précautions varient selon la méthode employée. Signalez la présence d’enfants, d’animaux et toute contrainte particulière pour recevoir les consignes adaptées avant une intervention.'],
   ['Puis-je envoyer des photos du problème ?', 'Oui, le formulaire accepte jusqu’à trois photos JPEG, PNG ou WebP de 5 Mo maximum chacune. Photographiez uniquement ce qui est accessible sans danger, en évitant les personnes et documents personnels.'],
 ];
 
-// Homepage FAQ: same list, with the intervention-area answer reflecting the confirmed Bouches-du-Rhône coverage.
+// Homepage FAQ: same list, with the client-confirmed PACA coverage.
 export const homeFaq = generalFaq.map(([q, a], i) => i === 1 ? [
   'Dans quelles communes intervenez-vous ?',
-  'PRO NUISIBLES intervient dans le département des Bouches-du-Rhône (13) : Marseille, Aix-en-Provence, Arles, Aubagne, Martigues, Istres, Salon-de-Provence, Vitrolles et les communes voisines. Indiquez votre commune dans votre demande de devis : le déplacement et les disponibilités sont confirmés avec vous avant tout rendez-vous.',
+  'PRO NUISIBLES intervient dans les six départements de la région PACA, avec une attention particulière aux Bouches-du-Rhône (13), aux Alpes-Maritimes (06) et au Vaucluse (84). Indiquez votre commune : le déplacement et les disponibilités sont confirmés avant tout rendez-vous.',
 ] : [q, a]);
 
 export const routes = [
-  { path: '/', label: 'Accueil', title: 'Désinsectisation Bouches-du-Rhône (13) | PRO NUISIBLES', description: 'Entreprise de désinsectisation dans les Bouches-du-Rhône (13) : frelons, guêpes, punaises de lit, cafards et blattes. Diagnostic, devis clair, prévention.' },
+  { path: '/', label: 'Accueil', title: 'Désinsectisation et dératisation en PACA | PRO NUISIBLES', description: 'Interventions contre les nuisibles en région PACA, notamment dans les Bouches-du-Rhône (13), les Alpes-Maritimes (06) et le Vaucluse (84). Diagnostic et devis clair.' },
   ...services.map(s => ({ path: `/${s.slug}/`, label: s.name, title: s.title, description: s.description })),
   { path: '/services-et-zones-intervention/', label: 'Services et zones d’intervention', title: 'Désinsectisation : services et zones d’intervention | PRO NUISIBLES', description: 'Découvrez les services PRO NUISIBLES pour les particuliers, professionnels et copropriétés. Vérifiez la couverture de votre commune et préparez votre demande.' },
   { path: '/contact-devis/', label: 'Contact et demande de devis', title: 'Contact et demande de devis désinsectisation | PRO NUISIBLES', description: 'Expliquez votre problème de nuisibles à PRO NUISIBLES. Envoyez votre ville, vos coordonnées et des photos pour préparer un devis de désinsectisation adapté.' },
