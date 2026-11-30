@@ -711,3 +711,8 @@ dialog .btn{text-decoration:none;margin-top:10px}
   .mobile-action.is-lime{background:var(--accent);color:var(--primary)}
   .mobile-action.is-lime .icon-wrap{color:var(--primary)}
 }
+
+/* Header CTA: white background */
+.header-cta .btn{background:var(--white);color:var(--primary)}
+.header-cta .btn-fill{background:var(--primary)}
+.header-cta .btn:hover,.header-cta .btn:focus-visible{color:var(--white)}
